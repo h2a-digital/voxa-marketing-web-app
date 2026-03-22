@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://voxa.h2adigital.com
+
+# Sitemaps
+Sitemap: https://voxa.h2adigital.com/sitemap.xml
