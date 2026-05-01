@@ -2,13 +2,16 @@
 
 import { site } from '@/content/site';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import SupportPresenter from './Support.presenter';
 
 export function Support() {
+  const presenter = useMemo(() => new SupportPresenter(), []);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: '',
+    hp: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -17,11 +20,14 @@ export function Support() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const ok = await presenter.submitForm(formData);
 
     setIsSubmitting(false);
+
+    if (!ok) return;
+
     setIsSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
+    setFormData({ name: '', email: '', message: '', hp: '' });
 
     setTimeout(() => setIsSubmitted(false), 5000);
   };
@@ -44,6 +50,17 @@ export function Support() {
 
           <div className="rounded-3xl border border-[#E9E5F5] bg-[#F5F3FF] p-8 md:p-12">
             <form onSubmit={handleSubmit} className="space-y-6">
+              <input
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.hp}
+                onChange={(e) => setFormData({ ...formData, hp: e.target.value })}
+                className="hidden"
+                aria-hidden="true"
+              />
+
               <div>
                 <label htmlFor="name" className="mb-2 block text-sm font-semibold text-gray-900">
                   Name
